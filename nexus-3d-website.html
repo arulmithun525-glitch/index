@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Creative Studio</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --void: #07070c;
+  --accent: #6c63ff;
+  --accent2: #ff6584;
+  --accent3: #43d9ad;
+  --glass: rgba(255,255,255,0.04);
+  --glass-b: rgba(255,255,255,0.08);
+  --text: #f0f0f8;
+  --muted: rgba(240,240,248,0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Canvas ── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 4rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(7,7,12,0.75);
+  border-bottom: 1px solid var(--glass-b);
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s;
+  font-family: inherit;
+  padding: 0;
+}
+.nav-links button:hover { color: var(--text); }
+
+.nav-cta {
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  border: none;
+  border-radius: 3rem;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(108,99,255,0.4);
+}
+
+/* ── Sections ── */
+section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Hero ── */
+#hero {
+  flex-direction: column;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.hero-title .grad {
+  display: block;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+
+.btn-primary {
+  padding: 0.875rem 2.5rem;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  border: none;
+  border-radius: 3rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(108,99,255,0.4);
+}
+
+.btn-ghost {
+  padding: 0.875rem 2.5rem;
+  background: transparent;
+  border: 1px solid var(--glass-b);
+  border-radius: 3rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-ghost:hover {
+  background: var(--glass);
+  border-color: var(--accent);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* ── About ── */
+#about { padding: 8rem 4rem; }
+
+.about-inner {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.section-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-body {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.stat-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.3s;
+}
+.stat-card:hover { border-color: var(--accent); }
+.stat-num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.stat-label { font-size: 0.8rem; color: var(--muted); }
+
+.about-visual {
+  position: relative;
+  height: 440px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(108,99,255,0.04);
+  border: 1px solid var(--glass-b);
+}
+#about-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Services ── */
+#services { padding: 8rem 4rem; flex-direction: column; }
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.service-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275), border-color 0.3s, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.service-card:hover { transform: translateY(-8px); border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.06); }
+.service-card:hover::before { opacity: 1; }
+.service-card:nth-child(1) { --c: #6c63ff; }
+.service-card:nth-child(2) { --c: #ff6584; }
+.service-card:nth-child(3) { --c: #43d9ad; }
+.service-card:nth-child(4) { --c: #fbbf24; }
+.service-card:nth-child(5) { --c: #ec4899; }
+.service-card:nth-child(6) { --c: #06b6d4; }
+
+.service-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: rgba(108,99,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+}
+.service-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem; }
+.service-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+/* ── Portfolio ── */
+#portfolio { padding: 8rem 4rem; flex-direction: column; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.25rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.project-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.3s;
+  cursor: pointer;
+}
+.project-card:hover { transform: scale(1.025); border-color: rgba(108,99,255,0.4); }
+.project-card:nth-child(1) { grid-column: span 7; }
+.project-card:nth-child(2) { grid-column: span 5; }
+.project-card:nth-child(3) { grid-column: span 4; }
+.project-card:nth-child(4) { grid-column: span 4; }
+.project-card:nth-child(5) { grid-column: span 4; }
+
+.project-visual {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.project-visual canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.proj-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+}
+
+.project-info { padding: 1.25rem 1.5rem 1.5rem; }
+.project-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.project-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
+.project-desc { font-size: 0.8rem; color: var(--muted); }
+
+/* ── Contact ── */
+#contact { padding: 8rem 4rem; flex-direction: column; }
+
+.contact-inner {
+  max-width: 920px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.contact-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Form ── */
+.contact-form {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  border-radius: 24px;
+  padding: 2.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input, textarea, select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-b);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  width: 100%;
+}
+input::placeholder, textarea::placeholder { color: rgba(240,240,248,0.2); }
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  background: rgba(108,99,255,0.06);
+}
+
+textarea { height: 120px; resize: vertical; }
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238080a0' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+select option { background: #1a1a2e; color: var(--text); }
+
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 0.5rem;
+}
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(108,99,255,0.4);
+}
+
+.form-note {
+  font-size: 0.73rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.85rem;
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.form-success.show { display: block; }
+.success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.success-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+.success-sub { color: var(--muted); font-size: 0.9rem; }
+
+/* ── Footer ── */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3rem;
+  border-top: 1px solid var(--glass-b);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.footer-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  #about, #services, #portfolio, #contact { padding: 5rem 1.5rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .project-card:nth-child(n) { grid-column: span 1; }
+  .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .about-visual { height: 300px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo" onclick="navTo('hero')">NEXUS</div>
+  <ul class="nav-links">
+    <li><button onclick="navTo('hero')">Home</button></li>
+    <li><button onclick="navTo('about')">About</button></li>
+    <li><button onclick="navTo('services')">Services</button></li>
+    <li><button onclick="navTo('portfolio')">Work</button></li>
+    <li><button onclick="navTo('contact')">Contact</button></li>
+  </ul>
+  <button class="nav-cta" onclick="navTo('contact')">Start a project</button>
+</nav>
+
+<!-- PAGE 1 — HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Creative · Immersive · Spatial</p>
+  <h1 class="hero-title">
+    We build<br>
+    <span class="grad">the future</span>
+  </h1>
+  <p class="hero-sub">Nexus crafts immersive digital experiences — where bold design meets spatial technology to move people forward.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="navTo('portfolio')">See our work</button>
+    <button class="btn-ghost" onclick="navTo('about')">Who we are</button>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- PAGE 2 — ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <p class="section-label">About Nexus</p>
+      <h2 class="section-title">Design isn't<br><em>decoration.</em><br>It's direction.</h2>
+      <p class="section-body">We're a 14-person studio obsessed with the intersection of motion, space, and code. Since 2018, we've partnered with founders and enterprise teams to ship products people actually want to use.</p>
+      <p class="section-body">Our process starts with understanding what your audience needs to feel — then engineering every pixel to deliver it.</p>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">142+</div><div class="stat-label">Projects shipped</div></div>
+        <div class="stat-card"><div class="stat-num">98%</div><div class="stat-label">Client retention</div></div>
+        <div class="stat-card"><div class="stat-num">6yr</div><div class="stat-label">Studio experience</div></div>
+        <div class="stat-card"><div class="stat-num">22</div><div class="stat-label">Design awards</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal" style="transition-delay:0.2s">
+      <canvas id="about-canvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 — SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <p class="section-label">What we do</p>
+    <h2 class="section-title">Full-spectrum <em>creative</em> capability</h2>
+    <p class="section-body">From the first wireframe to the final pixel, we handle every layer of the experience.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" style="transition-delay:0.05s">
+      <div class="service-icon">✦</div>
+      <div class="service-name">3D & Spatial Design</div>
+      <p class="service-desc">Real-time WebGL scenes, product visualization, and immersive environments built with Three.js and custom shaders.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.10s">
+      <div class="service-icon">◈</div>
+      <div class="service-name">Product Design</div>
+      <p class="service-desc">End-to-end UX/UI design: research, information architecture, interaction design, and polished component systems.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.15s">
+      <div class="service-icon">⬡</div>
+      <div class="service-name">Motion & Animation</div>
+      <p class="service-desc">Scroll-driven storytelling, micro-interactions, and brand motion that makes your product feel alive.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.20s">
+      <div class="service-icon">◎</div>
+      <div class="service-name">Frontend Engineering</div>
+      <p class="service-desc">React, Next.js, and WebGL development with a focus on performance, accessibility, and long-term maintainability.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.25s">
+      <div class="service-icon">⟁</div>
+      <div class="service-name">Brand Identity</div>
+      <p class="service-desc">Visual systems that hold at any scale — logotype, color language, typography, and full brand guidelines.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.30s">
+      <div class="service-icon">◉</div>
+      <div class="service-name">Strategy & Consulting</div>
+      <p class="service-desc">Design audits, roadmap workshops, and growth-stage product strategy for teams at inflection points.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4 — PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <p class="section-label">Selected work</p>
+    <h2 class="section-title">Projects we're <em>proud</em> of</h2>
+  </div>
+  <div class="portfolio-grid">
+    <div class="project-card reveal">
+      <div class="project-visual">
+        <canvas class="proj-bg" id="proj1-canvas"></canvas>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">3D Visualization · SaaS</div>
+        <div class="project-name">Astra — Data Observatory</div>
+        <p class="project-desc">Real-time satellite data visualized as a living 3D globe with 40k+ event streams.</p>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.08s">
+      <div class="project-visual">
+        <canvas class="proj-bg" id="proj2-canvas"></canvas>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">Spatial UI · Fintech</div>
+        <div class="project-name">Vault — Wealth Interface</div>
+        <p class="project-desc">Portfolio visualization with particle-flow currency streams.</p>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.12s">
+      <div class="project-visual">
+        <canvas class="proj-bg" id="proj3-canvas"></canvas>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">Motion · Biotech</div>
+        <div class="project-name">Synth — Protein Viewer</div>
+        <p class="project-desc">Interactive molecular structures for research teams.</p>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.16s">
+      <div class="project-visual">
+        <canvas class="proj-bg" id="proj4-canvas"></canvas>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">Brand · Music Tech</div>
+        <div class="project-name">Resonance — Audio Studio</div>
+        <p class="project-desc">Waveform-driven identity and digital experience.</p>
+      </div>
+    </div>
+    <div class="project-card reveal" style="transition-delay:0.20s">
+      <div class="project-visual">
+        <canvas class="proj-bg" id="proj5-canvas"></canvas>
+      </div>
+      <div class="project-info">
+        <div class="project-tag">WebGL · Gaming</div>
+        <div class="project-name">Epoch — Game Landing</div>
+        <p class="project-desc">Cinematic scroll-driven launch site with real-time rendering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5 — CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title">Let's build something <em>remarkable.</em></h2>
+      <p class="section-body">Tell us what you're working on. We respond within 24 hours and move fast when the fit is right.</p>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <span>hello@nexusstudio.io</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◎</div>
+        <span>San Francisco · London · Remote</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◷</div>
+        <span>Mon–Fri, 9am–6pm PT</span>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="contact-form">
+        <div id="form-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First name</label>
+              <input type="text" id="fname" placeholder="Alex" autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name</label>
+              <input type="text" id="lname" placeholder="Chen" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="alex@company.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Acme Inc." autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label for="service">What are you looking for?</label>
+            <select id="service">
+              <option value="">Select a service…</option>
+              <option>3D &amp; Spatial Design</option>
+              <option>Product Design (UX/UI)</option>
+              <option>Motion &amp; Animation</option>
+              <option>Frontend Engineering</option>
+              <option>Brand Identity</option>
+              <option>Strategy &amp; Consulting</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget range</label>
+            <select id="budget">
+              <option value="">Select a range…</option>
+              <option>Under $10k</option>
+              <option>$10k – $30k</option>
+              <option>$30k – $75k</option>
+              <option>$75k – $150k</option>
+              <option>$150k+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your project</label>
+            <textarea id="message" placeholder="What are you building? What's the timeline? Any context helps…"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send message →</button>
+          <p class="form-note">No spam, ever. We'll only use this to reply to you.</p>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✦</div>
+          <div class="success-title">Message received</div>
+          <p class="success-sub">Thanks for reaching out. Expect a reply within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">NEXUS</div>
+  <p>© 2025 Nexus Studio. All rights reserved.</p>
+</footer>
+
+<!-- Three.js loaded AFTER content, non-blocking -->
+<script>
+// ── Nav scroll (avoids shadowing window.scrollTo) ──
+function navTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── Form ──
+function submitForm() {
+  const email = document.getElementById('email').value.trim();
+  const fname = document.getElementById('fname').value.trim();
+  if (!email || !fname) {
+    alert('Please fill in your name and email.');
+    return;
+  }
+  document.getElementById('form-fields').style.display = 'none';
+  document.getElementById('form-success').classList.add('show');
+}
+
+// ── Reveal on scroll ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── Load Three.js dynamically after page paint ──
+function loadThree() {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload = initAll3D;
+  document.head.appendChild(s);
+}
+
+// Defer Three.js until browser is idle / page is interactive
+if ('requestIdleCallback' in window) {
+  requestIdleCallback(loadThree, { timeout: 1500 });
+} else {
+  setTimeout(loadThree, 200);
+}
+
+// ════════════════════════════════════════
+// ALL 3D INIT — runs only after Three.js loads
+// ════════════════════════════════════════
+function initAll3D() {
+
+  // ── BG SCENE ──
+  const bgCanvas = document.getElementById('bg-canvas');
+  const bgR = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: false, alpha: false, powerPreference: 'low-power' });
+  bgR.setPixelRatio(1); // always 1 for bg — saves significant GPU
+  bgR.setSize(window.innerWidth, window.innerHeight);
+  bgR.setClearColor(0x07070c, 1);
+
+  const bgScene = new THREE.Scene();
+  const bgCam = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 200);
+  bgCam.position.z = 30;
+
+  // Particles — static positions, no per-frame mutation
+  const COUNT = 2000;
+  const pos = new Float32Array(COUNT * 3);
+  const col = new Float32Array(COUNT * 3);
+  const palette = [
+    [0.424, 0.388, 1.0],
+    [1.0,   0.396, 0.518],
+    [0.263, 0.851, 0.678],
+    [0.9,   0.9,   1.0],
+  ];
+  for (let i = 0; i < COUNT; i++) {
+    pos[i*3]   = (Math.random() - 0.5) * 100;
+    pos[i*3+1] = (Math.random() - 0.5) * 100;
+    pos[i*3+2] = (Math.random() - 0.5) * 80;
+    const p = palette[Math.floor(Math.random() * palette.length)];
+    col[i*3] = p[0]; col[i*3+1] = p[1]; col[i*3+2] = p[2];
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute('color',    new THREE.BufferAttribute(col, 3));
+  bgScene.add(new THREE.Points(pGeo,
+    new THREE.PointsMaterial({ size: 0.18, vertexColors: true, transparent: true, opacity: 0.65 })
+  ));
+
+  // Wireframe shapes
+  const shapes = [];
+  const geos = [
+    new THREE.IcosahedronGeometry(2, 0),
+    new THREE.OctahedronGeometry(1.8),
+    new THREE.TetrahedronGeometry(1.8),
+    new THREE.TorusGeometry(1.5, 0.4, 6, 16),
+  ];
+  for (let i = 0; i < 10; i++) {
+    const m = new THREE.Mesh(
+      geos[i % geos.length],
+      new THREE.MeshBasicMaterial({ color: 0x6c63ff, wireframe: true, transparent: true, opacity: 0.12 })
+    );
+    m.position.set(
+      (Math.random() - 0.5) * 70,
+      (Math.random() - 0.5) * 70,
+      (Math.random() - 0.5) * 30 - 5
+    );
+    m.userData.rx = (Math.random() - 0.5) * 0.006;
+    m.userData.ry = (Math.random() - 0.5) * 0.008;
+    bgScene.add(m);
+    shapes.push(m);
+  }
+
+  let mx = 0, my = 0, pgScrollY = 0;
+  document.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth  - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+  window.addEventListener('scroll', () => { pgScrollY = window.scrollY; }, { passive: true });
+
+  // Throttle bg render to ~30fps to cut main thread cost in half
+  let bgLast = 0;
+  function bgLoop(now) {
+    requestAnimationFrame(bgLoop);
+    if (now - bgLast < 33) return; // ~30fps cap
+    bgLast = now;
+    bgCam.position.x += (mx * 3 - bgCam.position.x) * 0.025;
+    bgCam.position.y += (-my * 3 - bgCam.position.y) * 0.025;
+    bgCam.position.z = Math.max(5, 30 - pgScrollY * 0.005);
+    bgCam.lookAt(0, 0, 0);
+    shapes.forEach(s => { s.rotation.x += s.userData.rx; s.rotation.y += s.userData.ry; });
+    bgR.render(bgScene, bgCam);
+  }
+  requestAnimationFrame(bgLoop);
+
+  // ── ABOUT TORUS KNOT ──
+  const aCanvas = document.getElementById('about-canvas');
+
+  function makeAboutScene() {
+    const w = aCanvas.parentElement.clientWidth  || 500;
+    const h = aCanvas.parentElement.clientHeight || 440;
+    const aR = new THREE.WebGLRenderer({ canvas: aCanvas, antialias: true, alpha: true });
+    aR.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    aR.setSize(w, h);
+    aR.setClearColor(0x000000, 0);
+
+    const aScene = new THREE.Scene();
+    const aCam = new THREE.PerspectiveCamera(60, w / h, 0.1, 100);
+    aCam.position.z = 5;
+
+    const al1 = new THREE.PointLight(0x6c63ff, 2, 20);
+    al1.position.set(3, 3, 3);
+    const al2 = new THREE.PointLight(0x43d9ad, 1.5, 20);
+    al2.position.set(-3, -2, 2);
+    aScene.add(al1, al2, new THREE.AmbientLight(0x111122, 0.6));
+
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.4, 0.38, 100, 28, 2, 3),
+      new THREE.MeshPhongMaterial({ color: 0x3d3680, shininess: 100, specular: 0x6c63ff })
+    );
+    const knotWire = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.42, 0.40, 100, 28, 2, 3),
+      new THREE.MeshBasicMaterial({ color: 0x6c63ff, wireframe: true, transparent: true, opacity: 0.18 })
+    );
+    aScene.add(knot, knotWire);
+
+    let amx = 0, amy = 0;
+    aCanvas.parentElement.addEventListener('mousemove', e => {
+      const r = aCanvas.getBoundingClientRect();
+      amx = (e.clientX - r.left) / r.width  - 0.5;
+      amy = (e.clientY - r.top)  / r.height - 0.5;
+    }, { passive: true });
+
+    function aLoop() {
+      requestAnimationFrame(aLoop);
+      const t = Date.now() * 0.001;
+      knot.rotation.x = t * 0.3 + amy * 0.6;
+      knot.rotation.y = t * 0.5 + amx * 0.6;
+      knotWire.rotation.x = knot.rotation.x;
+      knotWire.rotation.y = knot.rotation.y;
+      al1.position.x = Math.sin(t * 0.9) * 4;
+      al1.position.y = Math.cos(t * 0.6) * 3;
+      aR.render(aScene, aCam);
+    }
+    aLoop();
+
+    return { renderer: aR, camera: aCam };
+  }
+
+  // Wait for layout before reading clientWidth
+  let aScene3D = null;
+  const aboutObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !aScene3D) {
+      aScene3D = makeAboutScene();
+      aboutObs.disconnect();
+    }
+  }, { threshold: 0.05 });
+  aboutObs.observe(document.getElementById('about'));
+
+  // ── PORTFOLIO MINI SCENES ──
+  const projConfigs = [
+    { id: 'proj1-canvas', c1: 0x6c63ff, c2: 0x43d9ad, type: 0, bg: '#0c0829' },
+    { id: 'proj2-canvas', c1: 0xaa88ff, c2: 0xff6584, type: 1, bg: '#120526' },
+    { id: 'proj3-canvas', c1: 0x43d9ad, c2: 0x00ff88, type: 2, bg: '#021a14' },
+    { id: 'proj4-canvas', c1: 0xff6584, c2: 0xfbbf24, type: 3, bg: '#1a0800' },
+    { id: 'proj5-canvas', c1: 0x818cf8, c2: 0xc084fc, type: 4, bg: '#0a0020' },
+  ];
+
+  // Lazy-init each portfolio scene when it enters viewport
+  projConfigs.forEach(cfg => {
+    const canvas = document.getElementById(cfg.id);
+    if (!canvas) return;
+
+    // Apply bg colour via CSS so something shows before WebGL loads
+    canvas.style.background = cfg.bg;
+
+    const pObs = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      pObs.disconnect();
+
+      const pw = canvas.parentElement.clientWidth  || 400;
+      const ph = canvas.parentElement.clientHeight || 220;
+
+      const rr = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      rr.setPixelRatio(1);
+      rr.setSize(pw, ph);
+      rr.setClearColor(parseInt(cfg.bg.replace('#',''), 16), 1);
+
+      const sc = new THREE.Scene();
+      const cm = new THREE.PerspectiveCamera(60, pw / ph, 0.1, 50);
+      cm.position.z = 3.5;
+
+      const pl1 = new THREE.PointLight(cfg.c1, 2.5, 12);
+      pl1.position.set(2, 2, 2);
+      const pl2 = new THREE.PointLight(cfg.c2, 1.5, 12);
+      pl2.position.set(-2, -1, 1);
+      sc.add(pl1, pl2, new THREE.AmbientLight(0x111122, 0.4));
+
+      const mat = new THREE.MeshPhongMaterial({ color: cfg.c1, shininess: 90, specular: cfg.c2 });
+      let mesh;
+      if      (cfg.type === 0) mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 1), mat);
+      else if (cfg.type === 1) mesh = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.32, 14, 40), mat);
+      else if (cfg.type === 2) mesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.0), mat);
+      else if (cfg.type === 3) mesh = new THREE.Mesh(new THREE.TorusKnotGeometry(0.65, 0.22, 60, 14, 2, 3), mat);
+      else                     mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(1.0), mat);
+      sc.add(mesh);
+
+      let pLast = 0;
+      function pLoop(now) {
+        requestAnimationFrame(pLoop);
+        if (now - pLast < 33) return;
+        pLast = now;
+        const t = now * 0.001;
+        mesh.rotation.x = t * 0.4;
+        mesh.rotation.y = t * 0.65;
+        pl1.position.x = Math.sin(t * 1.1) * 2.5;
+        pl1.position.y = Math.cos(t * 0.8) * 2;
+        rr.render(sc, cm);
+      }
+      requestAnimationFrame(pLoop);
+
+    }, { threshold: 0.05 });
+
+    pObs.observe(canvas.closest('.project-card'));
+  });
+
+  // ── Unified resize handler ──
+  window.addEventListener('resize', () => {
+    bgR.setSize(window.innerWidth, window.innerHeight);
+    bgCam.aspect = window.innerWidth / window.innerHeight;
+    bgCam.updateProjectionMatrix();
+  }, { passive: true });
+}
+</script>
+</body>
+</html>
